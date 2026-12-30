@@ -1,0 +1,34 @@
+{
+  "name": "html-reading-outline",
+  "publisher": "local-notes",
+  "displayName": "HTML Reading Outline",
+  "description": "在 VS Code 原生大纲中浏览本地 HTML 的可见标题，点击定位到渲染页面。",
+  "version": "1.0.0",
+  "engines": { "vscode": "^1.151.0" },
+  "categories": ["Other"],
+  "enabledApiProposals": ["customEditorOutline"],
+  "main": "./extension.js",
+  "capabilities": {"untrustedWorkspaces":{"supported":true}},
+  "contributes": {
+    "customEditors": [{
+      "viewType":"localNotes.htmlReader",
+      "displayName":"HTML Reader · 原生大纲",
+      "selector":[{"filenamePattern":"*.html"},{"filenamePattern":"*.htm"}],
+      "priority":"option"
+    }],
+    "commands":[
+      {"command":"localNotes.source","title":"HTML Reader: 查看源代码","icon":"$(code)"},
+      {"command":"localNotes.reload","title":"HTML Reader: 刷新","icon":"$(refresh)"}
+    ],
+    "menus":{
+      "editor/title":[
+        {"command":"localNotes.source","when":"activeCustomEditorId == localNotes.htmlReader","group":"navigation@1"},
+        {"command":"localNotes.reload","when":"activeCustomEditorId == localNotes.htmlReader","group":"navigation@2"}
+      ],
+      "commandPalette":[
+        {"command":"localNotes.source","when":"activeCustomEditorId == localNotes.htmlReader"},
+        {"command":"localNotes.reload","when":"activeCustomEditorId == localNotes.htmlReader"}
+      ]
+    }
+  }
+}
